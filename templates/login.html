@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" type="text/css" href="static/stlye/styles.csss">
+</head>
+<body>
+    <div align="center">
+        <div align="center" class="border">
+            <div class="header">
+                <h1 class="word">Login</h1>
+            </div>
+            <h2 class="word">
+                <form action="/login" method="POST">
+                    <div class="msg">{{msg}}</div>
+                    <input id="username" name="username" type="text" placeholder="Enter your username" class="textbox"/><br><br>
+                    <input id="password" name="password" type="password" placeholder="Enter your password" class="textbox"/><br><br>
+                    <input type="submit" value="Sign in" class="btn"/><br><br>
+                </form>
+            </h2>
+            <p>Don't have an account? <a href="/register">Sign up here!</a></p>
+        </div>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul>
+                    {% for messages in messages %}
+                    <li>{{message}}</li>
+                    {{% endfor %}}
+                </ul>
+            {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>
