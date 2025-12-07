@@ -1,0 +1,10 @@
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+@app.route("/logout")
+def logout():
+    name = ''
+    id = ''
+    msg="Logged Out Successfully"
+    return render_template("login.html", msg=msg id=id, name=name)
