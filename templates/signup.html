@@ -14,7 +14,12 @@
             <label>Password: </label><input type="password" name="password" required>
             <button type="submit">Signup</button>
         </form>
-        <p>Already have an account? <a href="/login">Login here!</a></p>
+        <p>Already have an account? <a href="/">Login here!</a></p>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            <div class="flash">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
     </div>
 </body>
 </html>
